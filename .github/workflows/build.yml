@@ -1,0 +1,17 @@
+name: build
+on:
+  push:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: >
+          xcodebuild build -project SlipMonth.xcodeproj -scheme SlipMonth
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
